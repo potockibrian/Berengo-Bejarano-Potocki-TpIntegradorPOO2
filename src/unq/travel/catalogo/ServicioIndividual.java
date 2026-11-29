@@ -80,15 +80,6 @@ public class ServicioIndividual extends ItemCatalogo {
 
 	}
 
-	/*
-	@Override
-	protected boolean validarServicio() {
-
-		return codigoReserva != null && atributosDinamicos.stream().allMatch(a -> a.esValido());
-		
-	}
-	*/
-
 	@Override
 	public boolean esDeCategoria(Categoria categoria) {
 

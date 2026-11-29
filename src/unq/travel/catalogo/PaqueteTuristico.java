@@ -76,15 +76,6 @@ public class PaqueteTuristico extends ItemCatalogo {
 
 	}
 
-	/*
-	@Override
-	protected boolean validarServicio() {
-
-		return !items.isEmpty() && items.stream().allMatch(i -> i.esValido());
-
-	}
-	*/
-
 	@Override
 	public boolean esDeCategoria(Categoria categoria) {
 		

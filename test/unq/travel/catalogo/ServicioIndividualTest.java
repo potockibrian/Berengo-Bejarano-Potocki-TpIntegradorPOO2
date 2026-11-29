@@ -255,42 +255,6 @@ class ServicioIndividualTest {
 
 	}
 
-	/*
-	@Test
-	void testCumpleConLaValidacionSinAtributosDinamicos() {
-
-		assertTrue(hotelSinDescuento.esValido());
-
-	}
-	*/
-
-	/*
-	@Test
-	void testCumpleConLaValidacionConObligatorioDelTipoAdecuadoYOpcionalSinValor() {
-
-		hotelSinDescuento.definirAtributo("CapacidadMaxima", true, new TipoNumerico(), 1);
-		hotelSinDescuento.definirAtributo("PoliticaMascotas", false, new TipoBooleano(), true);
-
-		hotelSinDescuento.asignarValor("CapacidadMaxima", 4);
-
-		assertTrue(hotelSinDescuento.esValido());
-
-	}
-	*/
-
-	/*
-	@Test
-	void testCumpleConLaValidacionConOpcionalDelTipoAdecuado() {
-
-		hotelSinDescuento.definirAtributo("PoliticaMascotas", false, new TipoBooleano(), true);
-
-		hotelSinDescuento.asignarValor("PoliticaMascotas", true);
-
-		assertTrue(hotelSinDescuento.esValido());
-
-	}
-	*/
-
 	@Test
 	void testNoCumpleConLaValidacionSinNombre() {
 
@@ -307,43 +271,6 @@ class ServicioIndividualTest {
 
 	}
 
-	/*
-	@Test
-	void testNoCumpleConLaValidacionConObligatorioSinValor() {
-
-		hotelSinDescuento.definirAtributo("CapacidadMaxima", true, new TipoNumerico(), 1);
-
-		assertTrue(hotelSinDescuento.esValido());
-
-	}
-	*/
-
-	/*
-	@Test
-	void testNoCumpleConLaValidacionConObligatorioDeTipoEquivocado() {
-
-		hotelSinDescuento.definirAtributo("CapacidadMaxima", true, new TipoNumerico(), 1);
-
-		assertThrows(ValorDeAtributoInvalidoException.class, () -> hotelSinDescuento.asignarValor("CapacidadMaxima", "cuatro"));
-
-		assertTrue(hotelSinDescuento.esValido());
-
-	}
-	*/
-
-	/*
-	@Test
-	void testNoCumpleConLaValidacionConOpcionalDeTipoEquivocado() {
-
-		hotelSinDescuento.definirAtributo("PoliticaMascotas", false, new TipoBooleano(), false);
-
-		assertThrows(ValorDeAtributoInvalidoException.class, () -> hotelSinDescuento.asignarValor("PoliticaMascotas", "si"));
-
-		assertTrue(hotelSinDescuento.esValido());
-
-	}
-	*/
-	
 	@Test
 	void testCategoria() {
 		
@@ -368,82 +295,6 @@ class ServicioIndividualTest {
 		
 	}
 	
-	/*
-	@Test
-	void testValidarServicioSinNombreEsInvalido() throws Exception{
-		
-		setCampo(hotelSinDescuento, "nombre", null);
-		
-		assertFalse(hotelSinDescuento.esValido());
-		
-	}
-	
-	@Test
-	void testValidarServicioSinCodigoEsInvalido() throws Exception{
-		
-		setCampo(hotelSinDescuento, "codigoReserva", null);
-		
-		assertFalse(hotelSinDescuento.esValido());
-		
-	}
-	
-	@Test
-	void testValidarServicioConTodosLosAtributosValidosEsValido() {
-		
-		hotelSinDescuento.definirAtributo("Cantidad estrellas", true, tipo, 5);
-		
-		assertTrue(hotelSinDescuento.esValido());
-		
-	}
-	
-	@Test
-	void testValidarServicioConUnAtributoDinamicoInvalidoEsInvalido() throws Exception{
-		
-		List<AtributoDinamico> atributosDinamicos = new ArrayList<>();
-		setCampo(obligatorio, "valor", null);
-		atributosDinamicos.add(obligatorio);
-		setCampo(hotelSinDescuento, "atributosDinamicos", atributosDinamicos);
-		
-		assertFalse(hotelSinDescuento.esValido());
-		
-	}
-	*/
-	
-	/*
-	@Test
-	void testCupos() {
-		
-		List<Cupo> cupos = new ArrayList<>();
-		when(calendario.cupos()).thenReturn(cupos);
-		
-		assertEquals(cupos, hotelConDescuento.cupos());
-		
-	}
-	*/
-	
-	/*
-	@Test
-	void testCuposPorPeriodo() {
-		
-		Map<RangoDeFechas, List<Cupo>> cupos = new HashMap<>();
-		when(calendario.cuposPorPeriodo()).thenReturn(cupos);
-		
-		assertEquals(cupos, hotelConDescuento.cuposPorPeriodo());
-		
-	}
-	*/
-	
-	/*
-	@Test
-	void testCantidadDeVentasEnPeriodo() {
-		
-		when(calendario.cantidadDeVentasEnPeriodo(periodo)).thenReturn(100);
-		
-		assertEquals(100, hotelConDescuento.cantidadDeVentasEnPeriodo(periodo));
-		
-	}
-	*/
-
 	private static void setCampo(Object objeto, String nombre, Object valor) throws Exception {
 		
 		Field campo;

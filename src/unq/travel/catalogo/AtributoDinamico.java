@@ -64,12 +64,4 @@ public class AtributoDinamico {
 
 	}
 
-	/*
-	public boolean esValido() {
-			
-		return !obligatorio || valor != null;
-		
-	}
-	*/
-
 }

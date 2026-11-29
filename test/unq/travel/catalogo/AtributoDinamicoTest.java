@@ -43,65 +43,12 @@ class AtributoDinamicoTest {
 
 	}
 
-	/*
-	@Test
-	void testObligatorioSinValorNoCumpleConLaValidacion() throws Exception {
-		
-		setCampo(obligatorio, "valor", null);
-		
-		assertFalse(obligatorio.esValido());
-
-	}
-	*/
-
-	/*
-	@Test
-	void testOpcionalSinValorCumpleConLaValidacion() throws Exception {
-		
-		setCampo(opcional, "valor", null);
-		
-		assertTrue(opcional.esValido());
-
-	}
-	*/
-	
-	/*
-	@Test
-	void testObligatorioConValorDelTipoCorrectoCumpleConLaValidacion() {
-
-		obligatorio.asignarValor(4);
-
-		assertTrue(obligatorio.esValido());
-
-	}
-	*/
-
 	@Test
 	void testObligatorioConValorDelTipoEquivocadoNoCumpleConLaValidacion() {
 
 		assertThrows(ValorDeAtributoInvalidoException.class, () -> obligatorio.asignarValor("cuatro"));
 
 	}
-
-	/*
-	@Test
-	void testOpcionalSinValorCumpleConLaValidacionSinConsultarAlTipo() {
-
-		assertTrue(opcional.esValido());
-
-	}
-	*/
-
-	/*
-	@Test
-	void testOpcionalConValorDelTipoCorrectoCumpleConLaValidacion() {
-
-		opcional.asignarValor(4);
-
-		assertTrue(opcional.esValido());
-
-	}
-	*/
 
 	@Test
 	void testOpcionalConValorDelTipoEquivocadoNoCumpleConLaValidacion() {

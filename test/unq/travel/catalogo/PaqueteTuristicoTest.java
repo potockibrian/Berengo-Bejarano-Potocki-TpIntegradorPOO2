@@ -259,63 +259,6 @@ class PaqueteTuristicoTest {
 
 	}
 
-	/*
-	@Test
-	void testCumpleConLaValidacionSiTieneNombreYTodosSusItemsSonValidos() {
-
-		assertTrue(packEscapadaUrbana.esValido());
-
-	}
-	*/
-
-	/*
-	@Test
-	void testNoCumpleConLaValidacionSiTieneUnServicioInvalido() {
-
-		ServicioIndividual servicioSinCodigo = new ServicioIndividual("Alquiler de Auto", "Auto compacto",
-				null, "Operador SA", Categoria.ALQUILER_AUTO, 8000f, 0f, calendario1);
-
-		packEscapadaUrbana.agregarItem(servicioSinCodigo);
-
-		assertFalse(packEscapadaUrbana.esValido());
-
-	}
-
-	@Test
-	void testNoCumpleConLaValidacionSinNombre() {
-
-		PaqueteTuristico paqueteSinNombre = new PaqueteTuristico(null, "Hotel y museo", 0.10f);
-
-		paqueteSinNombre.agregarItem(hotel);
-		paqueteSinNombre.agregarItem(museo);
-
-		assertFalse(paqueteSinNombre.esValido());
-
-	}
-
-	@Test
-	void testNoCumpleConLaValidacionSiEstaVacio() {
-
-		PaqueteTuristico paqueteVacio = new PaqueteTuristico("Paquete vacio", "Sin items", 0.10f);
-
-		assertFalse(paqueteVacio.esValido());
-
-	}
-
-	@Test
-	void testNoCumpleConLaValidacionSiTieneUnPaqueteAnidadoInvalido() {
-
-		PaqueteTuristico paqueteVacio = new PaqueteTuristico("Paquete vacio", "Sin items", 0.10f);
-		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack Escapada Urbana y paquete vacio", 0.20f);
-
-		kitGranTour.agregarItem(packEscapadaUrbana);
-		kitGranTour.agregarItem(paqueteVacio);
-
-		assertFalse(kitGranTour.esValido());
-
-	}
-	*/
-
 	@Test
 	void testAlDecrementarElCupoDecrementaElDeCadaItem() {
 
@@ -402,59 +345,6 @@ class PaqueteTuristicoTest {
 		assertEquals(List.of("Operador SA"), packEscapadaUrbana.proveedores().proveedores());
 				
 	}
-
-	/*
-	@Test
-	void testDevuelveSusItemsEnElOrdenAgregado() {
-
-		assertEquals(List.of(hotel, museo, traslado), packEscapadaUrbana.getItems());
-
-	}
-	*/
-	
-	/*
-	@Test
-	void testModificarLaListaDeItemsDevueltaNoModificaElPaquete() {
-
-		packEscapadaUrbana.getItems().clear();
-
-		assertEquals(3, packEscapadaUrbana.getItems().size());
-
-	}
-	*/
-	
-	/*
-	@Test
-	void testCantidadDeVentasEnPeriodo() {
-		
-		ItemCatalogo hotelConUnCupo = mock(ItemCatalogo.class);
-		when(hotelConUnCupo.cantidadDeVentasEnPeriodo(periodo)).thenReturn(3);
-		PaqueteTuristico dosNoches = new PaqueteTuristico("Dos noches de hotel", "Hotel dos noches", 0.10f, calendario2);
-		dosNoches.agregarItem(hotelConUnCupo);
-		
-		assertEquals(3, dosNoches.cantidadDeVentasEnPeriodo(periodo));
-		
-		verify(hotelConUnCupo).cantidadDeVentasEnPeriodo(periodo);
-		
-	}
-	*/
-	
-	/*
-	@Test
-	void testCupos() {
-		
-		List<Cupo> cupos = new ArrayList<>();
-		ItemCatalogo hotelConUnCupo = mock(ItemCatalogo.class);
-		when(hotelConUnCupo.cupos()).thenReturn(cupos);
-		PaqueteTuristico dosNoches = new PaqueteTuristico("Dos noches de hotel", "Hotel dos noches", 0.10f, calendario2);
-		dosNoches.agregarItem(hotelConUnCupo);
-		
-		assertEquals(cupos, dosNoches.cupos());
-		
-		verify(hotelConUnCupo).cupos();
-		
-	}
-	*/
 
 	private ServicioIndividual crearServicio(String nombre, Categoria categoria, float precio, float descuento) {
 		return new ServicioIndividual(nombre, "Descripcion de " + nombre, "COD-" + nombre,
