@@ -18,15 +18,18 @@ public class PaqueteTuristico extends ItemCatalogo {
 	private List<ItemCatalogo> items;
 	private float descuento;
 
-	public PaqueteTuristico(String nombre, String descripcion, float descuento) {
-		
+	public PaqueteTuristico(String nombre, String descripcion, float descuento, List<ItemCatalogo> items) {
+
 		super(nombre, descripcion);
-		
+
 		validarAtributos(nombre, descripcion, descuento);
 		validarDescuento(descuento);
-		
+		if (items.isEmpty()) {
+			throw new IllegalArgumentException("El paquete " + nombre + " debe tener al menos un item");
+		}
+
 		this.descuento = descuento;
-		this.items = new ArrayList<ItemCatalogo>();
+		this.items = new ArrayList<ItemCatalogo>(items);
 
 	}
 
@@ -47,6 +50,15 @@ public class PaqueteTuristico extends ItemCatalogo {
 	public void agregarItem(ItemCatalogo item) {
 
 		items.add(item);
+
+	}
+
+	public void quitarItem(ItemCatalogo item) {
+
+		if (items.size() == 1) {
+			throw new IllegalStateException("El paquete " + this.getNombre() + " no puede quedar sin items");
+		}
+		items.remove(item);
 
 	}
 

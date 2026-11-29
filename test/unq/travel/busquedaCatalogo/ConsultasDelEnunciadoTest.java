@@ -41,13 +41,11 @@ class ConsultasDelEnunciadoTest {
 		tourEnOferta = this.crearServicio("Tour Nocturno en Oferta", Categoria.EXCURSION, 18000f, calendario1);
 		traslado = this.crearServicio("Traslado Aeropuerto-Hotel", Categoria.TRASLADO, 2000f, calendario1);
 
-		packEscapadaUrbana = new PaqueteTuristico("Pack Escapada Urbana", "Hotel, museo y traslado", 0.10f);
-		packEscapadaUrbana.agregarItem(hotel);
-		packEscapadaUrbana.agregarItem(museo);
-		packEscapadaUrbana.agregarItem(traslado);
+		packEscapadaUrbana = new PaqueteTuristico("Pack Escapada Urbana", "Hotel, museo y traslado", 0.10f,
+				List.of(hotel, museo, traslado));
 
-		packRutaDelVino = new PaqueteTuristico("Pack Ruta del Vino", "Alquiler de auto por bodegas", 0.10f);
-		packRutaDelVino.agregarItem(this.crearServicio("Alquiler de Auto", Categoria.ALQUILER_AUTO, 20000f, calendario1));
+		packRutaDelVino = new PaqueteTuristico("Pack Ruta del Vino", "Alquiler de auto por bodegas", 0.10f,
+				List.of(this.crearServicio("Alquiler de Auto", Categoria.ALQUILER_AUTO, 20000f, calendario1)));
 
 		Catalogo catalogo = new Catalogo();
 		catalogo.agregarItem(hotel);

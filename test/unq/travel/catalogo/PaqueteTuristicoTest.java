@@ -50,11 +50,49 @@ class PaqueteTuristicoTest {
 		periodo = mock(RangoDeFechas.class);
 		cupo = new Cupo(10, 5);
 
-		packEscapadaUrbana = new PaqueteTuristico("Pack Escapada Urbana", "Hotel, museo y traslado", 0.10f);
-		packEscapadaUrbana.agregarItem(hotel);
-		packEscapadaUrbana.agregarItem(museo);
-		packEscapadaUrbana.agregarItem(traslado);
-		
+		packEscapadaUrbana = new PaqueteTuristico("Pack Escapada Urbana", "Hotel, museo y traslado", 0.10f,
+				List.of(hotel, museo, traslado));
+
+	}
+
+	@Test
+	void testCrearUnPaqueteSinItemsLanzaExcepcion() {
+
+		List<ItemCatalogo> sinItems = new ArrayList<ItemCatalogo>();
+
+		assertThrows(IllegalArgumentException.class,
+				() -> new PaqueteTuristico("Paquete vacio", "Sin items", 0.10f, sinItems));
+
+	}
+
+	@Test
+	void testVaciarLaListaOriginalNoVaciaElPaquete() {
+
+		List<ItemCatalogo> items = new ArrayList<ItemCatalogo>(List.of(hotel, museo));
+		PaqueteTuristico paquete = new PaqueteTuristico("Pack", "Hotel y museo", 0f, items);
+
+		items.clear();
+
+		assertEquals(19000f, paquete.getPrecioFinal());
+
+	}
+
+	@Test
+	void testAlQuitarUnItemElPaqueteDejaDeIncluirlo() {
+
+		packEscapadaUrbana.quitarItem(museo);
+
+		assertEquals(15300f, packEscapadaUrbana.getPrecioFinal());
+
+	}
+
+	@Test
+	void testQuitarElUltimoItemLanzaExcepcion() {
+
+		PaqueteTuristico paquete = new PaqueteTuristico("Pack", "Solo hotel", 0f, List.of(hotel));
+
+		assertThrows(IllegalStateException.class, () -> paquete.quitarItem(hotel));
+
 	}
 
 	@Test
@@ -91,14 +129,14 @@ class PaqueteTuristicoTest {
 	@Test
 	void testValidarAtributosConNombreNullLevantaExcepcion() {
 		
-		assertThrows(AtributoSinValorException.class, () -> new PaqueteTuristico(null, "descripción", 0.1f));
+		assertThrows(AtributoSinValorException.class, () -> new PaqueteTuristico(null, "descripción", 0.1f, List.of(hotel)));
 		
 	}
 	
 	@Test
 	void testValidarAtributosConDescripcionNullLevantaExcepcion() {
 		
-		assertThrows(AtributoSinValorException.class, () -> new PaqueteTuristico("nombre", null, 0.1f));
+		assertThrows(AtributoSinValorException.class, () -> new PaqueteTuristico("nombre", null, 0.1f, List.of(hotel)));
 		
 	}
 	
@@ -120,10 +158,8 @@ class PaqueteTuristicoTest {
 	void testUnPaqueteAnidadoAportaSuPrecioFinal() {
 
 		ServicioIndividual tourGastronomico = this.crearServicio("Tour Gastronomico", Categoria.EXCURSION, 5000f, 0f);
-		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack Escapada Urbana y tour", 0.20f);
-
-		kitGranTour.agregarItem(packEscapadaUrbana);
-		kitGranTour.agregarItem(tourGastronomico);
+		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack Escapada Urbana y tour", 0.20f,
+				List.of(packEscapadaUrbana, tourGastronomico));
 
 		assertEquals(23900f, kitGranTour.getPrecioBase(), 0.01f);
 		assertEquals(19120f, kitGranTour.getPrecioFinal(), 0.01f);
@@ -134,10 +170,8 @@ class PaqueteTuristicoTest {
 	void testElDescuentoPromocionalDeUnServicioSeAcumulaConElDelPaquete() {
 
 		ServicioIndividual hotelConPromo = this.crearServicio("Noche de Hotel Central", Categoria.ALOJAMIENTO, 15000f, 0.20f);
-		PaqueteTuristico paquete = new PaqueteTuristico("Escapada con promo", "Hotel con promo y museo", 0.10f);
-
-		paquete.agregarItem(hotelConPromo);
-		paquete.agregarItem(museo);
+		PaqueteTuristico paquete = new PaqueteTuristico("Escapada con promo", "Hotel con promo y museo", 0.10f,
+				List.of(hotelConPromo, museo));
 
 		assertEquals(14400f, paquete.getPrecioFinal(), 0.01f);
 
@@ -160,9 +194,8 @@ class PaqueteTuristicoTest {
 	@Test
 	void testEsDeUnaCategoriaSiUnPaqueteAnidadoLaTiene() {
 
-		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack Escapada Urbana", 0.20f);
-
-		kitGranTour.agregarItem(packEscapadaUrbana);
+		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack Escapada Urbana", 0.20f,
+				List.of(packEscapadaUrbana));
 
 		assertTrue(kitGranTour.esDeCategoria(Categoria.ALOJAMIENTO));
 
@@ -173,9 +206,11 @@ class PaqueteTuristicoTest {
 
 		when(calendario1.tieneDisponibilidad(periodo)).thenReturn(true);
 		when(calendario2.tieneDisponibilidad(periodo)).thenReturn(true);
-		PaqueteTuristico packSinCupo = new PaqueteTuristico("Pack sin cupo", "Servicio agotado", 0.10f);
-		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack Escapada Urbana y pack agotado", 0.20f);
-		
+		PaqueteTuristico packSinCupo = new PaqueteTuristico("Pack sin cupo", "Servicio agotado", 0.10f,
+				List.of(this.crearServicio("Tour Gastronomico", Categoria.EXCURSION, 1000f, 0f)));
+		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack con alquiler de auto", 0.20f,
+				List.of(this.crearServicio("Alquiler de Auto", Categoria.ALQUILER_AUTO, 1000f, 0f)));
+
 		packEscapadaUrbana.agregarItem(kitGranTour);
 		packEscapadaUrbana.agregarItem(packSinCupo);
 		
@@ -196,9 +231,8 @@ class PaqueteTuristicoTest {
 		when(calendarioDelPaquete.tieneDisponibilidad()).thenReturn(false);
 		ServicioIndividual hotelDisponible = new ServicioIndividual("Noche de Hotel Central", "Habitación doble",
 				"HTL-001", "Hoteles Centro SA", Categoria.ALOJAMIENTO, 15000f, 0f, calendarioDelHotel);
-		PaqueteTuristico paquete = new PaqueteTuristico("Paquete", "Hotel con disponibilidad", 0.10f);
-
-		paquete.agregarItem(hotelDisponible);
+		PaqueteTuristico paquete = new PaqueteTuristico("Paquete", "Hotel con disponibilidad", 0.10f,
+				List.of(hotelDisponible));
 
 		assertTrue(paquete.tieneDisponibilidad());
 
@@ -216,12 +250,10 @@ class PaqueteTuristicoTest {
 	@Test
 	void testNoTieneDisponibilidadSiUnPaqueteAnidadoNoTiene() {
 
-		PaqueteTuristico packSinCupo = new PaqueteTuristico("Pack sin cupo", "Servicio agotado", 0.10f);
-		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack Escapada Urbana y pack agotado", 0.20f);
-
-		packSinCupo.agregarItem(this.crearServicio("Tour Gastronomico", Categoria.EXCURSION, 1000f, 0f));
-		kitGranTour.agregarItem(packEscapadaUrbana);
-		kitGranTour.agregarItem(packSinCupo);
+		PaqueteTuristico packSinCupo = new PaqueteTuristico("Pack sin cupo", "Servicio agotado", 0.10f,
+				List.of(this.crearServicio("Tour Gastronomico", Categoria.EXCURSION, 1000f, 0f)));
+		PaqueteTuristico kitGranTour = new PaqueteTuristico("Kit Gran Tour", "Pack Escapada Urbana y pack agotado", 0.20f,
+				List.of(packEscapadaUrbana, packSinCupo));
 
 		assertFalse(kitGranTour.tieneDisponibilidad());
 
@@ -290,8 +322,8 @@ class PaqueteTuristicoTest {
 		when(calendario1.tieneDisponibilidad(periodo)).thenReturn(true);
 		ServicioIndividual hotelConUnCupo = mock(ServicioIndividual.class);
 		when(hotelConUnCupo.tieneDisponibilidad(periodo)).thenReturn(true);
-		PaqueteTuristico paquete = new PaqueteTuristico("Paquete", "Hotel con un cupo", 0.10f);
-		paquete.agregarItem(hotelConUnCupo);
+		PaqueteTuristico paquete = new PaqueteTuristico("Paquete", "Hotel con un cupo", 0.10f,
+				List.of(hotelConUnCupo));
 
 		assertTrue(hotelConUnCupo.tieneDisponibilidad(periodo));
 
@@ -320,9 +352,8 @@ class PaqueteTuristicoTest {
 	void testDecrementarCupoSinDisponibilidadLanzaExcepcionYNoModificaNingunItem() {
 
 		ServicioIndividual hotelConUnCupo = this.crearServicio("Noche de Hotel Central", Categoria.ALOJAMIENTO, 1000f, 0f);
-		PaqueteTuristico paquete = new PaqueteTuristico("Paquete", "Hotel y auto agotado", 0.10f);
-		paquete.agregarItem(hotelConUnCupo);
-		paquete.agregarItem(this.crearServicio("Alquiler de Auto", Categoria.ALQUILER_AUTO, 1000f, 0f));
+		PaqueteTuristico paquete = new PaqueteTuristico("Paquete", "Hotel y auto agotado", 0.10f,
+				List.of(hotelConUnCupo, this.crearServicio("Alquiler de Auto", Categoria.ALQUILER_AUTO, 1000f, 0f)));
 
 		assertThrows(SinStockException.class, () -> paquete.reservar(periodo));
 
@@ -338,9 +369,8 @@ class PaqueteTuristicoTest {
 		doNothing().doThrow(new SinStockException()).when(calendarioDelHotel).reservar(periodo);
 		ServicioIndividual hotelConUnCupo = new ServicioIndividual("Noche de Hotel Central", "Habitación doble",
 				"HTL-001", "Hoteles Centro SA", Categoria.ALOJAMIENTO, 15000f, 0f, calendarioDelHotel);
-		PaqueteTuristico dosNoches = new PaqueteTuristico("Dos noches de hotel", "Hotel dos noches", 0.10f);
-		dosNoches.agregarItem(hotelConUnCupo);
-		dosNoches.agregarItem(hotelConUnCupo);
+		PaqueteTuristico dosNoches = new PaqueteTuristico("Dos noches de hotel", "Hotel dos noches", 0.10f,
+				List.of(hotelConUnCupo, hotelConUnCupo));
 
 		assertThrows(SinStockException.class, () -> dosNoches.reservar(periodo));
 
@@ -351,8 +381,8 @@ class PaqueteTuristicoTest {
 	@Test
 	void testNoSePuedeCrearConDescuentoFueraDeRango() {
 
-		assertThrows(IllegalArgumentException.class, () -> new PaqueteTuristico("Paquete", "Descuento invalido", 1.5f));
-		assertThrows(IllegalArgumentException.class, () -> new PaqueteTuristico("Paquete", "Descuento invalido", -0.1f));
+		assertThrows(IllegalArgumentException.class, () -> new PaqueteTuristico("Paquete", "Descuento invalido", 1.5f, List.of(hotel)));
+		assertThrows(IllegalArgumentException.class, () -> new PaqueteTuristico("Paquete", "Descuento invalido", -0.1f, List.of(hotel)));
 
 	}
 	
