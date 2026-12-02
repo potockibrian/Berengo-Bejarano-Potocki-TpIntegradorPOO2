@@ -37,7 +37,9 @@ public class Cupo {
 
 	public void liberar() {
 
-		cantidadDeVentas--;
+		if (cantidadDeVentas > 0) {
+			cantidadDeVentas--;
+		}
 		
 	}
 

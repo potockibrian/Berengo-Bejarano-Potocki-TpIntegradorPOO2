@@ -292,9 +292,128 @@ class ServicioIndividualTest {
 		assertEquals(1, hotelConDescuento.proveedores().cantidadDeProveedores());
 		assertEquals(List.of("Hoteles Centro SA"), hotelConDescuento.proveedores().proveedores());
 		assertEquals(1, hotelConDescuento.proveedores().ocurrenciasDeProveedor("Hoteles Centro SA"));
-		
+
 	}
-	
+
+	// Tests de integración: el servicio usa un CalendarioDeCupos real, sin mocks
+
+	@Test
+	void testUnServicioRecienCreadoNoTieneDisponibilidad() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+
+		assertFalse(hotel.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testConCuposParaElPeriodoTieneDisponibilidad() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+
+		hotel.agregarCupoEnPeriodo(periodo1, 2);
+
+		assertTrue(hotel.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testConCuposSoloParaParteDelPeriodoNoTieneDisponibilidad() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+
+		hotel.agregarCupoEnPeriodo(periodo1, 2);
+
+		assertFalse(hotel.tieneDisponibilidad(periodo2));
+
+	}
+
+	@Test
+	void testReservarSinCuposLanzaExcepcion() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+
+		assertThrows(SinStockException.class, () -> hotel.reservar(periodo1));
+
+	}
+
+	@Test
+	void testConUnSoloCupoLaPrimeraReservaFuncionaYLaSegundaNo() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		hotel.agregarCupoEnPeriodo(periodo1, 1);
+
+		hotel.reservar(periodo1);
+
+		assertFalse(hotel.tieneDisponibilidad(periodo1));
+		assertThrows(SinStockException.class, () -> hotel.reservar(periodo1));
+
+	}
+
+	@Test
+	void testSiSeLeAgreganCuposDespuesDeAgotarseVuelveATenerDisponibilidad() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		hotel.agregarCupoEnPeriodo(periodo1, 1);
+		hotel.reservar(periodo1);
+
+		assertFalse(hotel.tieneDisponibilidad(periodo1));
+
+		hotel.agregarCupoEnPeriodo(periodo1, 1);
+
+		assertTrue(hotel.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testLiberarUnaReservaDevuelveElCupo() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		hotel.agregarCupoEnPeriodo(periodo1, 1);
+		hotel.reservar(periodo1);
+
+		hotel.liberar(periodo1);
+
+		assertTrue(hotel.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testLiberarDosVecesLaMismaReservaNoGeneraCuposDeMas() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		hotel.agregarCupoEnPeriodo(periodo1, 1);
+		hotel.reservar(periodo1);
+
+		hotel.liberar(periodo1);
+		hotel.liberar(periodo1);
+
+		hotel.reservar(periodo1);
+		assertThrows(SinStockException.class, () -> hotel.reservar(periodo1));
+
+	}
+
+	@Test
+	void testCadaReservaQuedaRegistradaComoVenta() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		hotel.agregarCupoEnPeriodo(periodo1, 2);
+
+		hotel.reservar(periodo1);
+		hotel.reservar(periodo1);
+
+		assertEquals(2, hotel.cantidadYTotalCobradoDeVentasEnPeriodo(periodo1).cantidadVentas());
+		assertEquals(30000f, hotel.cantidadYTotalCobradoDeVentasEnPeriodo(periodo1).precioPagado());
+
+	}
+
+	private ServicioIndividual crearServicioConCalendarioReal(String nombre, Categoria categoria, float precio) {
+
+		return new ServicioIndividual(nombre, "Descripcion de " + nombre, "COD-" + nombre,
+				"Operador SA", categoria, precio, 0f, new CalendarioDeCupos());
+
+	}
+
 	private static void setCampo(Object objeto, String nombre, Object valor) throws Exception {
 		
 		Field campo;

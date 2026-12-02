@@ -343,7 +343,121 @@ class PaqueteTuristicoTest {
 		assertEquals(1, packEscapadaUrbana.proveedores().cantidadDeProveedores());
 		assertEquals(3, packEscapadaUrbana.proveedores().ocurrenciasDeProveedor("Operador SA"));
 		assertEquals(List.of("Operador SA"), packEscapadaUrbana.proveedores().proveedores());
-				
+
+	}
+
+	// Tests de integración: cada servicio del paquete usa un CalendarioDeCupos real, sin mocks
+
+	@Test
+	void testUnPaqueteRecienCreadoNoTieneDisponibilidad() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		ServicioIndividual museo = this.crearServicioConCalendarioReal("Museo", Categoria.EXCURSION, 4000f);
+		PaqueteTuristico paquete = new PaqueteTuristico("Escapada", "Hotel y museo", 0.10f, List.of(hotel, museo));
+
+		assertFalse(paquete.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testAgregarCuposAlPaqueteLeDaCuposATodosSusServicios() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		ServicioIndividual museo = this.crearServicioConCalendarioReal("Museo", Categoria.EXCURSION, 4000f);
+		PaqueteTuristico paquete = new PaqueteTuristico("Escapada", "Hotel y museo", 0.10f, List.of(hotel, museo));
+
+		paquete.agregarCupoEnPeriodo(periodo1, 1);
+
+		assertTrue(paquete.tieneDisponibilidad(periodo1));
+		assertTrue(hotel.tieneDisponibilidad(periodo1));
+		assertTrue(museo.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testSiUnoDeSusServiciosNoTieneCupoElPaqueteNoTieneDisponibilidad() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		ServicioIndividual museo = this.crearServicioConCalendarioReal("Museo", Categoria.EXCURSION, 4000f);
+		PaqueteTuristico paquete = new PaqueteTuristico("Escapada", "Hotel y museo", 0.10f, List.of(hotel, museo));
+
+		hotel.agregarCupoEnPeriodo(periodo1, 1);
+
+		assertFalse(paquete.tieneDisponibilidad(periodo1));
+		assertThrows(SinStockException.class, () -> paquete.reservar(periodo1));
+
+	}
+
+	@Test
+	void testReservarElPaqueteOcupaElCupoDeCadaServicio() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		ServicioIndividual museo = this.crearServicioConCalendarioReal("Museo", Categoria.EXCURSION, 4000f);
+		PaqueteTuristico paquete = new PaqueteTuristico("Escapada", "Hotel y museo", 0.10f, List.of(hotel, museo));
+		paquete.agregarCupoEnPeriodo(periodo1, 1);
+
+		paquete.reservar(periodo1);
+
+		assertFalse(hotel.tieneDisponibilidad(periodo1));
+		assertFalse(museo.tieneDisponibilidad(periodo1));
+		assertFalse(paquete.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testSiNoAlcanzanLosCuposParaUnServicioRepetidoNoReservaNadaYDevuelveLoQueYaHabiaReservado() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		PaqueteTuristico dosNoches = new PaqueteTuristico("Dos noches", "Mismo hotel dos veces", 0.10f, List.of(hotel, hotel));
+		hotel.agregarCupoEnPeriodo(periodo1, 1);
+
+		assertThrows(SinStockException.class, () -> dosNoches.reservar(periodo1));
+
+		assertTrue(hotel.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testReservarUnPaqueteDejaSinDisponibilidadAOtroQueCompartaElServicio() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		ServicioIndividual museo = this.crearServicioConCalendarioReal("Museo", Categoria.EXCURSION, 4000f);
+		ServicioIndividual traslado = this.crearServicioConCalendarioReal("Traslado", Categoria.TRASLADO, 2000f);
+		PaqueteTuristico conMuseo = new PaqueteTuristico("Con museo", "Hotel y museo", 0.10f, List.of(hotel, museo));
+		PaqueteTuristico conTraslado = new PaqueteTuristico("Con traslado", "Hotel y traslado", 0.10f, List.of(hotel, traslado));
+		hotel.agregarCupoEnPeriodo(periodo1, 1);
+		museo.agregarCupoEnPeriodo(periodo1, 1);
+		traslado.agregarCupoEnPeriodo(periodo1, 1);
+
+		conMuseo.reservar(periodo1);
+
+		assertFalse(conTraslado.tieneDisponibilidad(periodo1));
+		assertTrue(traslado.tieneDisponibilidad(periodo1));
+
+	}
+
+	@Test
+	void testLiberarElPaqueteDevuelveLosCuposDeTodosSusServicios() {
+
+		ServicioIndividual hotel = this.crearServicioConCalendarioReal("Hotel Central", Categoria.ALOJAMIENTO, 15000f);
+		ServicioIndividual museo = this.crearServicioConCalendarioReal("Museo", Categoria.EXCURSION, 4000f);
+		PaqueteTuristico paquete = new PaqueteTuristico("Escapada", "Hotel y museo", 0.10f, List.of(hotel, museo));
+		paquete.agregarCupoEnPeriodo(periodo1, 1);
+		paquete.reservar(periodo1);
+
+		paquete.liberar(periodo1);
+
+		assertTrue(hotel.tieneDisponibilidad(periodo1));
+		assertTrue(museo.tieneDisponibilidad(periodo1));
+		assertTrue(paquete.tieneDisponibilidad(periodo1));
+
+	}
+
+	private ServicioIndividual crearServicioConCalendarioReal(String nombre, Categoria categoria, float precio) {
+
+		return new ServicioIndividual(nombre, "Descripcion de " + nombre, "COD-" + nombre,
+				"Operador SA", categoria, precio, 0f, new CalendarioDeCupos());
+
 	}
 
 	private ServicioIndividual crearServicio(String nombre, Categoria categoria, float precio, float descuento) {
