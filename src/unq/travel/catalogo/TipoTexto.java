@@ -1,9 +1,9 @@
 package unq.travel.catalogo;
 
-public class TipoTexto implements TipoAtributo<String> {
+public class TipoTexto implements TipoAtributo {
 
 	@Override
-	public boolean esValorValido(String valor) throws ClassCastException {
+	public boolean esValido(String valor) {
 
 		return true;
 

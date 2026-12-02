@@ -1,11 +1,16 @@
 package unq.travel.catalogo;
 
-public class TipoNumerico implements TipoAtributo<Number> {
+public class TipoNumerico implements TipoAtributo {
 
 	@Override
-	public boolean esValorValido(Number valor) throws ClassCastException{
+	public boolean esValido(String valor) {
 
-		return true;
+		try {
+			Double.valueOf(valor);
+			return true;
+		} catch (NumberFormatException e) {
+			return false;
+		}
 
 	}
 

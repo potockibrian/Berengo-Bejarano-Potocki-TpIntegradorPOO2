@@ -1,11 +1,11 @@
 package unq.travel.catalogo;
 
-public class TipoBooleano implements TipoAtributo<Boolean> {
+public class TipoBooleano implements TipoAtributo {
 
 	@Override
-	public boolean esValorValido(Boolean valor) throws ClassCastException {
+	public boolean esValido(String valor) {
 
-		return true;
+		return valor.equals("true") || valor.equals("false");
 
 	}
 

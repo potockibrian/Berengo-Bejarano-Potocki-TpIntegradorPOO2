@@ -1,13 +1,19 @@
 package unq.travel.catalogo;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
-public class TipoFecha implements TipoAtributo<LocalDate> {
+public class TipoFecha implements TipoAtributo {
 
 	@Override
-	public boolean esValorValido(LocalDate valor) throws ClassCastException {
+	public boolean esValido(String valor) {
 
-		return true;
+		try {
+			LocalDate.parse(valor);
+			return true;
+		} catch (DateTimeParseException e) {
+			return false;
+		}
 
 	}
 

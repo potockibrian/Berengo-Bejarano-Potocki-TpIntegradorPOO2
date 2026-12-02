@@ -11,15 +11,15 @@ class TipoBooleanoTest {
 	@Test
 	void testAceptaVerdaderoYFalso() {
 
-		assertTrue(tipo.esValorValido(true));
-		assertTrue(tipo.esValorValido(false));
+		assertTrue(tipo.esValido("true"));
+		assertTrue(tipo.esValido("false"));
 
 	}
 
 	@Test
 	void testNoAceptaUnTextoAunqueParezcaBooleano() {
 
-		assertThrows(ClassCastException.class, () -> tipo.esValorValido("si"));
+		assertFalse(tipo.esValido("si"));
 
 	}
 

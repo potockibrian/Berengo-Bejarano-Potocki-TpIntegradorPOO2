@@ -1,7 +1,7 @@
 package unq.travel.catalogo;
 
-public interface TipoAtributo<T> {
+public interface TipoAtributo {
 
-	boolean esValorValido(T valor) throws ClassCastException;
+	boolean esValido(String valor);
 
 }

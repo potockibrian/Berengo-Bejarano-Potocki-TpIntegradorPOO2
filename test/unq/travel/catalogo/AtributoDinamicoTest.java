@@ -61,7 +61,14 @@ class AtributoDinamicoTest {
 	void testConstruirUnaInstanciaConElValorInvalidoParaElTipoLevantaExcepcion() {
 		
 		assertThrows(ValorDeAtributoInvalidoException.class, () -> new AtributoDinamico("CapacidadMaxima", true, tipo, "valor invalido"));
-		
+
+	}
+
+	@Test
+	void testCrearUnAtributoSinTipoLanzaExcepcionAunqueNoTengaValor() {
+
+		assertThrows(IllegalArgumentException.class, () -> new AtributoDinamico("Pileta", false, null, null));
+
 	}
 	
 	@Test

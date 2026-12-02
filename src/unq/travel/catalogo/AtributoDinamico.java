@@ -1,7 +1,5 @@
 package unq.travel.catalogo;
 
-import java.util.List;
-
 public class AtributoDinamico {
 
 	private String nombre;
@@ -10,6 +8,10 @@ public class AtributoDinamico {
 	private Object valor;
 
 	public AtributoDinamico(String nombre, boolean obligatorio, TipoAtributo tipo, Object valor) {
+
+		if (tipo == null) {
+			throw new IllegalArgumentException("El atributo " + nombre + " debe tener tipo");
+		}
 
 		this.obligatorio = obligatorio;
 		this.tipo = tipo;
@@ -37,15 +39,11 @@ public class AtributoDinamico {
 
 	private void validarValor(Object valor) {
 		
-		try { 
-			
-			if(obligatorio && valor == null) throw new Exception();
-			tipo.esValorValido(valor); 
-		
-		} catch(Exception e) { 
-		
-			throw new ValorDeAtributoInvalidoException(); 
-		
+		if (obligatorio && valor == null) {
+			throw new ValorDeAtributoInvalidoException();
+		}
+		if (valor != null && !tipo.esValido(valor.toString())) {
+			throw new ValorDeAtributoInvalidoException();
 		}
 		
 	}

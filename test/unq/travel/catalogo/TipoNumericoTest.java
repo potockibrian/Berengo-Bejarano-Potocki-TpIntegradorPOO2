@@ -1,6 +1,5 @@
 package unq.travel.catalogo;
 
-import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
@@ -12,29 +11,28 @@ class TipoNumericoTest {
 	@Test
 	void testAceptaNumerosEnteros() {
 
-		assertTrue(tipo.esValorValido(4));
+		assertTrue(tipo.esValido("4"));
 
 	}
 
 	@Test
 	void testAceptaNumerosConDecimales() {
 
-		assertTrue(tipo.esValorValido(4.5f));
-		assertTrue(tipo.esValorValido(4.5));
+		assertTrue(tipo.esValido("4.5"));
 
 	}
 
 	@Test
-	void testNoAceptaUnTextoAunqueSeaUnNumero() {
+	void testNoAceptaUnTextoQueNoEsUnNumero() {
 
-		assertThrows(ClassCastException.class, () -> tipo.esValorValido("4"));
+		assertFalse(tipo.esValido("cuatro"));
 
 	}
 
 	@Test
 	void testNoAceptaUnBooleano() {
 
-		assertThrows(ClassCastException.class, () -> tipo.esValorValido(true));
+		assertFalse(tipo.esValido("true"));
 
 	}
 

@@ -11,14 +11,14 @@ class TipoTextoTest {
 	@Test
 	void testAceptaUnTexto() {
 
-		assertTrue(tipo.esValorValido("Se permiten mascotas"));
+		assertTrue(tipo.esValido("Se permiten mascotas"));
 
 	}
 
 	@Test
-	void testNoAceptaUnNumero() {
+	void testAceptaCualquierValorPorqueTodoSePuedeEscribirComoTexto() {
 
-		assertThrows(ClassCastException.class, () -> assertFalse(tipo.esValorValido(4)));
+		assertTrue(tipo.esValido("4"));
 
 	}
 

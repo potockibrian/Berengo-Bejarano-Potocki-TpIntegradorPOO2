@@ -2,8 +2,6 @@ package unq.travel.catalogo;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.time.LocalDate;
-
 import org.junit.jupiter.api.Test;
 
 class TipoFechaTest {
@@ -13,14 +11,21 @@ class TipoFechaTest {
 	@Test
 	void testAceptaUnaFecha() {
 
-		assertTrue(tipo.esValorValido(LocalDate.of(2026, 11, 12)));
+		assertTrue(tipo.esValido("2026-11-12"));
 
 	}
 
 	@Test
-	void testNoAceptaUnTextoConFormatoDeFecha() {
+	void testNoAceptaUnaFechaConOtroFormato() {
 
-		assertThrows(ClassCastException.class, () -> tipo.esValorValido("12/11/2026"));
+		assertFalse(tipo.esValido("12/11/2026"));
+
+	}
+
+	@Test
+	void testNoAceptaUnTextoQueNoEsUnaFecha() {
+
+		assertFalse(tipo.esValido("mañana"));
 
 	}
 
